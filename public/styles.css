@@ -41,8 +41,11 @@ body {
 }
 
 .container {
-  width: 960px;
+  /* Plus de largeur fixe : 960 px au maximum, moins sur un petit écran */
+  max-width: 960px;
   margin: 20px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
   display: flex;
   gap: 20px;
 }
@@ -110,4 +113,15 @@ body {
 .booking__when {
   color: var(--text-muted);
   font-size: 14px;
+}
+
+/* Sous 600 px (téléphone) : les deux panneaux s'empilent */
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+    margin: 12px auto;
+  }
+  .header {
+    padding: 8px 16px;
+  }
 }
