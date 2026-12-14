@@ -1,11 +1,15 @@
 // Configuration ESLint (format « flat config »)
 import js from "@eslint/js";
 import globals from "globals";
+import pluginSecurity from "eslint-plugin-security";
 import eslintConfigPrettier from "eslint-config-prettier/flat";
 
 export default [
   { ignores: ["node_modules/", "coverage/"] },
   js.configs.recommended,
+  // Analyse statique de sécurité (SAST) : motifs de code dangereux signalés
+  // dans l'IDE et au pre-commit (injection, regex vulnérables, exec…)
+  pluginSecurity.configs.recommended,
   {
     // Back-end : Node.js en CommonJS
     files: ["src/**/*.js"],
