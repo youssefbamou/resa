@@ -66,6 +66,26 @@ L'application refuse de démarrer, avec un message clair, si une variable obliga
 | Windows : erreurs de fins de ligne ou lenteurs | Travailler dans WSL 2 (Ubuntu), pas dans PowerShell, et cloner dans `~` plutôt que dans `/mnt/c` |
 | Mot de passe avec `@`, `:` ou `/` | Éviter ces caractères : ils cassent l'URL de connexion |
 
+## Contribuer
+
+### Messages de commit : Conventional Commits
+
+Chaque message suit le format `type(portée optionnelle): description` ([conventionalcommits.org](https://www.conventionalcommits.org/fr/)) :
+
+| Type | Quand l'utiliser | Exemple |
+|---|---|---|
+| `feat` | nouvelle fonctionnalité | `feat(bookings): refuser les créneaux qui se chevauchent` |
+| `fix` | correction de bug | `fix(api): renvoyer 400 si la date de fin est avant le début` |
+| `docs` | documentation | `docs: ajouter la section Dépannage` |
+| `chore` | outillage, configuration | `chore(git): installer husky` |
+| `refactor` | réécriture sans changement de comportement | `refactor: extraire la validation` |
+| `test` | ajout ou correction de tests | `test(bookings): couvrir les horaires 8h–18h` |
+| `style` | formatage, sans changement de code | `style: formater avec Prettier` |
+
+Ces messages servent à générer le `CHANGELOG.md`.
+
+**C'est vérifié automatiquement** : `npm install` active les hooks Git ([Husky](https://typicode.github.io/husky/)), et le hook `commit-msg` lance [commitlint](https://commitlint.js.org/). Un commit comme `git commit -m "update"` est refusé.
+
 ## Conventions de l'équipe
 
 - Une branche par sujet (`feat/…`, `fix/…`, `chore/…`, `docs/…`), fusionnée dans `main` par **Pull Request relue**
