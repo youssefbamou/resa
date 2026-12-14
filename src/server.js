@@ -2,6 +2,7 @@ require("dotenv").config();
 
 // Échouer tôt, avec un message clair, si la configuration est incomplète
 const required = ["DATABASE_URL"];
+// eslint-disable-next-line security/detect-object-injection -- `name` vient de la liste constante `required`, pas d'une saisie utilisateur
 const missing = required.filter((name) => !process.env[name]);
 if (missing.length > 0) {
   console.error(
