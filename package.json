@@ -14,7 +14,8 @@
     "prepare": "husky",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "jest"
   },
   "dependencies": {
     "cors": "2.8.5",
@@ -33,6 +34,7 @@
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
+    "jest": "^30.5.2",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
     "secretlint": "^14.1.0"

@@ -19,17 +19,23 @@ function minutesOfDay(date) {
   return date.getHours() * 60 + date.getMinutes();
 }
 
+// Deux créneaux se chevauchent si chacun commence avant la fin de l'autre.
+// Couvre tous les cas : début ou fin dans l'autre créneau, créneau inclus
+// ou créneau qui en englobe un autre (le bug du ticket). Des créneaux qui
+// se touchent (13h–14h puis 14h–15h) ne se chevauchent pas.
 function overlaps(a, b) {
-  return (
-    (a.start >= b.start && a.start < b.end) ||
-    (a.end > b.start && a.end <= b.end)
-  );
+  return a.start < b.end && a.end > b.start;
+}
+
+function sameDay(a, b) {
+  return a.toDateString() === b.toDateString();
 }
 
 function checkRules(booking, existing) {
   const start = toDate(booking.start);
   const end = toDate(booking.end);
   if (
+    !sameDay(start, end) ||
     minutesOfDay(start) < OPENING_HOUR * 60 ||
     minutesOfDay(end) > CLOSING_HOUR * 60
   ) {
