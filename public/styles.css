@@ -1,23 +1,45 @@
+/* Couleurs : contrastes vérifiés WCAG 2.1 AA (texte ≥ 4,5:1, bordures ≥ 3:1) */
+:root {
+  --accent: #b00060; /* 6,97:1 avec du texte blanc */
+  --text: #222; /* 15,9:1 sur blanc */
+  --text-muted: #595959; /* 7:1 sur blanc */
+  --border: #767676; /* 4,5:1 sur blanc */
+  --error: #b00020;
+  --success: #1e6b30;
+  --focus: #1a5fb4;
+  --header-bg: #f4f4f4;
+}
+
 body {
   font-family: Arial, sans-serif;
   margin: 0;
   background: #fff;
-  color: #333;
+  color: var(--text);
 }
+
+/* Focus clavier toujours visible */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .header {
-  background: #f4f4f4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--header-bg);
   padding: 10px 20px;
 }
-.header img {
+.header__logo {
   height: 32px;
-  vertical-align: middle;
+  width: 32px;
 }
-.title {
+.header__title {
+  margin: 0;
   font-size: 24px;
-  font-weight: bold;
-  color: #e2007a;
-  margin-left: 8px;
+  color: var(--accent);
 }
+
 .container {
   width: 960px;
   margin: 20px auto;
@@ -26,40 +48,66 @@ body {
 }
 .panel {
   flex: 1;
-  border: 1px solid #eee;
+  border: 1px solid var(--border);
   padding: 16px;
 }
-.panel-title {
+.panel__title {
   font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 12px;
+  margin: 0 0 12px;
 }
-input,
-select {
+
+.form__label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+.form__field {
   display: block;
   width: 100%;
   box-sizing: border-box;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   padding: 6px;
-  border: 1px solid #eee;
-  color: #bbb;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font: inherit;
 }
+
 .btn {
-  background: #ff8ac4;
+  display: block;
+  width: 100%;
+  background: var(--accent);
   color: #fff;
-  padding: 8px;
-  text-align: center;
+  border: 0;
+  padding: 10px;
+  font: inherit;
+  font-weight: bold;
   cursor: pointer;
 }
+.btn:hover {
+  background: #8a004a;
+}
+
+.message {
+  margin: 8px 0 0;
+  min-height: 1.2em;
+}
+.message--error {
+  color: var(--error);
+}
+.message--success {
+  color: var(--success);
+}
+
+.bookings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 .booking {
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
   padding: 8px 0;
 }
-.booking .when {
-  color: #ccc;
-  font-size: 12px;
-}
-#message {
-  color: #f99;
-  margin-top: 8px;
+.booking__when {
+  color: var(--text-muted);
+  font-size: 14px;
 }

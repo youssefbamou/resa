@@ -1,31 +1,78 @@
 <!doctype html>
-<html>
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <title>Résa</title>
+    <title>Résa — réservation des salles du campus</title>
+    <meta
+      name="description"
+      content="Réserver une salle du campus et consulter les réservations."
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="header">
-      <img src="logo.svg" />
-      <span class="title">Résa</span>
-    </div>
-    <div class="container">
-      <div class="panel">
-        <div class="panel-title">Nouvelle réservation</div>
-        <select id="room"></select>
-        <input id="title" placeholder="Objet" />
-        <input id="start" type="datetime-local" />
-        <input id="end" type="datetime-local" />
-        <div class="btn">Réserver</div>
-        <div id="message"></div>
-      </div>
-      <div class="panel">
-        <div class="panel-title">Réservations</div>
-        <input id="q" placeholder="Rechercher..." />
-        <div id="bookings"></div>
-      </div>
-    </div>
+    <header class="header">
+      <!-- Logo décoratif : le nom de l'application est écrit juste à côté -->
+      <img class="header__logo" src="logo.svg" alt="" width="32" height="32" />
+      <h1 class="header__title">Résa</h1>
+    </header>
+
+    <main class="container">
+      <section class="panel" aria-labelledby="new-booking-title">
+        <h2 id="new-booking-title" class="panel__title">
+          Nouvelle réservation
+        </h2>
+        <form id="booking-form" class="form">
+          <label class="form__label" for="room">Salle</label>
+          <select class="form__field" id="room" name="room" required></select>
+
+          <label class="form__label" for="title">Objet</label>
+          <input
+            class="form__field"
+            id="title"
+            name="title"
+            maxlength="200"
+            autocomplete="off"
+            required
+          />
+
+          <label class="form__label" for="start">Début</label>
+          <input
+            class="form__field"
+            id="start"
+            name="start"
+            type="datetime-local"
+            required
+          />
+
+          <label class="form__label" for="end">Fin</label>
+          <input
+            class="form__field"
+            id="end"
+            name="end"
+            type="datetime-local"
+            required
+          />
+
+          <button class="btn" type="submit">Réserver</button>
+          <!-- aria-live : le lecteur d'écran annonce le résultat de la réservation -->
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="bookings-title">
+        <h2 id="bookings-title" class="panel__title">Réservations</h2>
+        <label class="form__label" for="q">Rechercher une réservation</label>
+        <input
+          class="form__field"
+          id="q"
+          name="q"
+          type="search"
+          autocomplete="off"
+        />
+        <ul id="bookings" class="bookings"></ul>
+      </section>
+    </main>
+
     <script src="app.js"></script>
   </body>
 </html>
