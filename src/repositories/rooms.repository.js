@@ -7,4 +7,12 @@ async function findAll() {
   return rows;
 }
 
-module.exports = { findAll };
+async function findById(id) {
+  const { rows } = await pool.query(
+    "SELECT id, name, capacity FROM rooms WHERE id = $1",
+    [id],
+  );
+  return rows[0];
+}
+
+module.exports = { findAll, findById };

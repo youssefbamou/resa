@@ -31,6 +31,9 @@ docker compose logs -f     # suivre les logs
 docker compose down        # arrêter
 docker compose down -v     # arrêter + effacer la base (elle sera recréée depuis db/init.sql)
 npm run doctor             # vérifier son poste (Node, Docker, .env…)
+npm run lint               # analyser le code (ESLint)
+npm run format             # formater tout le code (Prettier)
+npm test                   # lancer les tests unitaires (Jest)
 ```
 
 Lancer l'application hors Docker (la base reste dans Docker) :
@@ -46,12 +49,14 @@ npm run dev
 
 Toutes sont listées dans `.env.example` (versionné, sans secret). Le fichier `.env` est local et **jamais versionné**.
 
-| Variable                                            | Rôle                                                               |
-| --------------------------------------------------- | ------------------------------------------------------------------ |
-| `PORT`                                              | Port de l'application sur votre machine (3000 par défaut)          |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Compte et base PostgreSQL                                          |
-| `PGPORT`                                            | Port de la base sur votre machine (5433, sur 127.0.0.1 uniquement) |
-| `DATABASE_URL`                                      | Connexion à la base, utilisée hors Docker seulement                |
+| Variable                                            | Rôle                                                                                |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `PORT`                                              | Port de l'application sur votre machine (3000 par défaut)                           |
+| `APP_ORIGIN`                                        | Seule origine autorisée à appeler l'API (CORS), `http://localhost:3000` par défaut  |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Compte et base PostgreSQL                                                           |
+| `PGPORT`                                            | Port de la base sur votre machine (5433, sur 127.0.0.1 uniquement)                  |
+| `DATABASE_URL`                                      | Connexion à la base (sans mot de passe), utilisée hors Docker seulement             |
+| `PGPASSWORD`                                        | Mot de passe de la base, lu par la bibliothèque `pg`, utilisé hors Docker seulement |
 
 L'application refuse de démarrer, avec un message clair, si une variable obligatoire manque.
 
@@ -85,6 +90,16 @@ Chaque message suit le format `type(portée optionnelle): description` ([convent
 Ces messages servent à générer le `CHANGELOG.md`.
 
 **C'est vérifié automatiquement** : `npm install` active les hooks Git ([Husky](https://typicode.github.io/husky/)), et le hook `commit-msg` lance [commitlint](https://commitlint.js.org/). Un commit comme `git commit -m "update"` est refusé.
+
+### Avant chaque commit
+
+Le hook `pre-commit` lance [lint-staged](https://github.com/lint-staged/lint-staged) : seuls les fichiers indexés (`git add`) sont analysés par ESLint et formatés par Prettier. Si ESLint trouve une erreur, le commit est refusé.
+
+Le même hook lance [secretlint](https://github.com/secretlint/secretlint) sur les fichiers indexés : un fichier qui contient un secret (clé d'API, clé privée, chaîne de connexion PostgreSQL avec mot de passe…) bloque le commit. Configuration : `.secretlintrc.json`.
+
+### Avant chaque push
+
+Le hook `pre-push` lance `npm audit --audit-level=high` : le push est refusé tant qu'une dépendance a une vulnérabilité de niveau _high_ ou _critical_.
 
 ## Conventions de l'équipe
 

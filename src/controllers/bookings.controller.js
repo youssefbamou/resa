@@ -21,8 +21,12 @@ async function create(req, res, next) {
     const booking = await service.createBooking(req.body);
     res.status(201).json(booking);
   } catch (err) {
-    if (err.code === "BOOKING_RULE") {
-      res.status(409).json({ error: err.message });
+    // 400 : entrée invalide ou règle métier, 409 : créneau déjà pris
+    if (
+      err instanceof service.ValidationError ||
+      err instanceof service.BookingRuleError
+    ) {
+      res.status(err.status).json({ error: err.message });
       return;
     }
     next(err);
