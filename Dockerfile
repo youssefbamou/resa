@@ -6,8 +6,9 @@ WORKDIR /app
 
 # D'abord les dépendances : cache des couches
 COPY package.json package-lock.json ./
-# Dépendances de production uniquement, exactement celles du lockfile
-RUN npm ci --omit=dev && npm cache clean --force
+# Dépendances de production uniquement, exactement celles du lockfile.
+# --ignore-scripts : pas de hooks Git (Husky) dans l'image
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
 # Puis le code
 COPY src/ ./src/
