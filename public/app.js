@@ -30,14 +30,14 @@ function render(bookings) {
   const list = document.getElementById("bookings");
   list.replaceChildren(
     ...bookings.map((b) => {
-      const item = el("div", "booking");
+      const item = el("li", "booking");
       const line = el("div");
       line.append(el("b", null, b.room), ` — ${b.title}`);
       item.append(
         line,
         el(
           "div",
-          "when",
+          "booking__when",
           `${formatDate(b.start_at)} → ${formatDate(b.end_at)}`,
         ),
       );
@@ -57,7 +57,9 @@ async function search() {
   render(await res.json());
 }
 
-async function book() {
+async function book(event) {
+  // Formulaire HTML : Entrée ou clic sur « Réserver » envoient la réservation
+  event.preventDefault();
   const body = {
     roomId: document.getElementById("room").value,
     title: document.getElementById("title").value,
@@ -70,14 +72,16 @@ async function book() {
     body: JSON.stringify(body),
   });
   const data = await res.json();
-  document.getElementById("message").textContent = res.ok
-    ? "Réservation enregistrée"
-    : data.error;
+  const message = document.getElementById("message");
+  message.textContent = res.ok ? "Réservation enregistrée" : data.error;
+  message.className = res.ok
+    ? "message message--success"
+    : "message message--error";
   loadBookings();
 }
 
-document.querySelector(".btn").addEventListener("click", book);
-document.getElementById("q").addEventListener("keyup", search);
+document.getElementById("booking-form").addEventListener("submit", book);
+document.getElementById("q").addEventListener("input", search);
 
 loadRooms();
 loadBookings();
