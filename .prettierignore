@@ -1,0 +1,5 @@
+node_modules/
+coverage/
+package-lock.json
+# Tickets fournis par l'enseignant : laissés tels quels
+backlog/
