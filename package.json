@@ -1,6 +1,6 @@
 {
   "name": "resa",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Résa — réservation des salles du campus",
   "main": "src/server.js",
