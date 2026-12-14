@@ -32,7 +32,7 @@ async function loadBookings() {
 
 async function search() {
   const q = document.getElementById("q").value;
-  const res = await fetch("/api/bookings/search?q=" + q);
+  const res = await fetch("/api/bookings/search?q=" + encodeURIComponent(q));
   render(await res.json());
 }
 
