@@ -6,6 +6,7 @@ const CLOSING_HOUR = 18;
 const MAX_DURATION_MS = 4 * 60 * 60 * 1000;
 
 const MAX_TITLE_LENGTH = 200;
+// eslint-disable-next-line security/detect-unsafe-regex -- faux positif : regex ancrée, quantificateurs de longueur fixe, sans répétition imbriquée (pas de ReDoS)
 const DATE_FORMAT = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::\d{2})?$/;
 
 // Entrée invalide (champ manquant, date impossible…) → HTTP 400
